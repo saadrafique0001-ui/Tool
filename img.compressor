@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Free online image compressor tool—reduce image file size with dynamic quality control. Fast, responsive, and privacy-friendly browser-based compression.">
+    <meta name="keywords" content="image compressor, compress image online, reduce image size, JPEG compressor, PNG optimizer, web image tool">
+    <meta name="author" content="ImageOptim Tools">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#1a2a3a">
+    <title>Smart Image Compressor | Dynamic Quality Tool - Free & Fast</title>
+    <!-- Preconnect for Google Fonts & AdSense -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fc;
+            color: #1e2a3e;
+            line-height: 1.5;
+            padding: 24px 20px;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        /* Header & SEO prelude */
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b4c, #2c5a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .sub {
+            color: #4a627a;
+            margin-top: 8px;
+            font-size: 1rem;
+        }
+        /* Two column layout for main content + ads */
+        .grid-main {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+        }
+        .tool-area {
+            flex: 2;
+            min-width: 260px;
+        }
+        .ad-sidebar {
+            flex: 1;
+            min-width: 260px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        /* cards */
+        .card {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.02);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+            transition: transform 0.1s ease;
+        }
+        .ad-card {
+            background: #ffffffdd;
+            border: 1px solid #e2edf2;
+            border-radius: 24px;
+            padding: 16px;
+            text-align: center;
+            backdrop-filter: blur(2px);
+        }
+        .ad-placeholder {
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #f8fafc;
+            border-radius: 20px;
+            border: 1px dashed #bdd3e6;
+            color: #5c7c8f;
+            font-size: 0.85rem;
+        }
+        .adsense-unit {
+            width: 100%;
+            overflow: hidden;
+        }
+        .control-group {
+            margin: 20px 0;
+        }
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 10px;
+            color: #1f3b4c;
+        }
+        input[type="range"] {
+            width: 100%;
+            height: 5px;
+            -webkit-appearance: none;
+            background: #cfdfe9;
+            border-radius: 5px;
+            outline: none;
+        }
+        input[type="range"]:focus {
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #2c7da0;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            border: none;
+        }
+        .quality-value {
+            display: inline-block;
+            background: #e9f0f5;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        .file-upload {
+            border: 2px dashed #b9d3e7;
+            border-radius: 28px;
+            padding: 28px 20px;
+            text-align: center;
+            background: #fefefe;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+        .file-upload:hover {
+            background: #f1f9ff;
+            border-color: #2c7da0;
+        }
+        .upload-icon {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+        }
+        .btn {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-block;
+        }
+        .btn-secondary {
+            background: #5f7f9e;
+            margin-left: 12px;
+        }
+        .btn:hover {
+            background: #1f5e7c;
+            transform: translateY(-2px);
+        }
+        .preview-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin: 24px 0;
+            justify-content: center;
+        }
+        .preview-card {
+            flex: 1;
+            min-width: 180px;
+            background: #fbfeff;
+            border-radius: 24px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #e7f0f5;
+        }
+        .preview-img {
+            max-width: 100%;
+            max-height: 180px;
+            object-fit: contain;
+            border-radius: 16px;
+            background: #f1f6fa;
+            margin-bottom: 12px;
+        }
+        .info-text {
+            font-size: 0.75rem;
+            color: #3f6b86;
+            word-break: break-word;
+        }
+        .download-area {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .status {
+            background: #eef3fc;
+            padding: 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin: 16px 0;
+        }
+        footer {
+            margin-top: 48px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #6c8dae;
+            border-top: 1px solid #dce9f0;
+            padding-top: 24px;
+        }
+        @media (max-width: 780px) {
+            .card {
+                padding: 18px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 12px;
+            }
+        }
+        .flex-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>⚡ Smart Image Compressor</h1>
+        <p class="sub">Dynamic quality adjustment • Lossy compression • Preserve resolution & privacy (all done in your browser)</p>
+    </div>
+
+    <div class="grid-main">
+        <!-- MAIN TOOL SECTION -->
+        <div class="tool-area">
+            <div class="card">
+                <div class="file-upload" id="uploadArea">
+                    <div class="upload-icon">🖼️📂</div>
+                    <p><strong>Click or drag & drop</strong><br>JPEG, PNG, WebP, BMP (max 20MB)</p>
+                    <input type="file" id="imageInput" accept="image/jpeg, image/png, image/webp, image/bmp" style="display: none;">
+                </div>
+                <div class="control-group">
+                    <label>🎛️ Compression Quality Level <span style="font-weight:400;">(lower = smaller file)</span></label>
+                    <input type="range" id="qualitySlider" min="10" max="100" value="75">
+                    <div><span class="quality-value" id="qualityValue">Quality: 75%</span></div>
+                </div>
+                <div class="flex-buttons">
+                    <button class="btn" id="compressBtn">🔄 Apply Compression</button>
+                    <button class="btn btn-secondary" id="resetBtn">🗑️ Reset</button>
+                </div>
+                <div id="statusMsg" class="status">✨ Ready — upload an image to start.</div>
+            </div>
+
+            <!-- Preview & results -->
+            <div class="card" id="previewSection" style="display: none;">
+                <div class="preview-area">
+                    <div class="preview-card">
+                        <h4>📸 Original</h4>
+                        <img id="originalPreview" class="preview-img" alt="Original image preview">
+                        <div class="info-text" id="originalSize">Size: --</div>
+                    </div>
+                    <div class="preview-card">
+                        <h4>🗜️ Compressed</h4>
+                        <img id="compressedPreview" class="preview-img" alt="Compressed image preview">
+                        <div class="info-text" id="compressedSize">Size: --</div>
+                        <div id="savingBadge" class="info-text" style="font-weight: bold; color:#1e7640;"></div>
+                    </div>
+                </div>
+                <div class="download-area">
+                    <button class="btn" id="downloadBtn">⬇️ Download Compressed Image</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advertisement Sidebar (AdSense ready) -->
+        <div class="ad-sidebar">
+            <div class="ad-card">
+                <div class="adsense-unit" id="adUnitTop">
+                    <!-- ===================================================== -->
+                    <!-- GOOGLE ADSENSE INSERTION: Replace 'ca-pub-XXXXXXXX' and slot -->
+                    <!-- Provide data-ad-client and data-ad-slot. For flexibility,   -->
+                    <!-- we add an ID so user can inject code via JS or static.       -->
+                    <!-- This placeholder shows demo banner, but real AdSense code    -->
+                    <!-- can be inserted here. We also support dynamic Ad Unit ID.   -->
+                    <!-- ===================================================== -->
+                    <div style="text-align:center; font-size:12px; color:#888;">Advertisement</div>
+                    <div id="googleAdsensePlaceholder">
+                        <!-- AdSense code container: user can replace innerHTML or set attributes -->
+                        <ins class="adsbygoogle"
+                             style="display:block"
+                             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" 
+                             data-ad-slot="1234567890"
+                             data-ad-format="auto"
+                             data-full-width-responsive="true"></ins>
+                        <script>
+                            (adsbygoogle = window.adsbygoogle || []).push({});
+                        </script>
+                    </div>
+                </div>
+                <p class="info-text" style="margin-top:12px;">💡 <strong>AdSpace</strong> — Replace data-ad-client & slot with your AdSense unit ID.</p>
+            </div>
+            <div class="ad-card">
+                <div class="ad-placeholder">
+                    <span>📢 Additional Ad Space</span>
+                    <div id="secondAdUnit" style="width:100%; margin-top:10px;">
+                        <!-- second AdSense unit possible -->
+                        <ins class="adsbygoogle"
+                             style="display:block"
+                             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                             data-ad-slot="0987654321"
+                             data-ad-format="rectangle"
+                             data-full-width-responsive="true"></ins>
+                        <script>
+                            if (typeof adsbygoogle !== 'undefined') (adsbygoogle = window.adsbygoogle || []).push({});
+                        </script>
+                    </div>
+                </div>
+                <div class="info-text" style="margin-top:10px;">
+                    ⚙️ To monetize: replace <strong>data-ad-client</strong> and <strong>data-ad-slot</strong> IDs with your own.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>🔒 100% client-side compression — your images never leave this device. Optimize JPEG, PNG, WebP. Drag & drop supported.</p>
+        <p>© Smart Image Tool — compress images efficiently for web performance & SEO</p>
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // DOM elements
+        const imageInput = document.getElementById('imageInput');
+        const uploadArea = document.getElementById('uploadArea');
+        const qualitySlider = document.getElementById('qualitySlider');
+        const qualityValueSpan = document.getElementById('qualityValue');
+        const compressBtn = document.getElementById('compressBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const statusMsg = document.getElementById('statusMsg');
+        const previewSection = document.getElementById('previewSection');
+        const originalPreview = document.getElementById('originalPreview');
+        const compressedPreview = document.getElementById('compressedPreview');
+        const originalSizeSpan = document.getElementById('originalSize');
+        const compressedSizeSpan = document.getElementById('compressedSize');
+        const savingBadge = document.getElementById('savingBadge');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        // State variables
+        let originalImageFile = null;      // original file object
+        let originalImageURL = null;        // blob url for original
+        let compressedBlob = null;           // current compressed blob
+        let compressedObjectURL = null;      // url for compressed preview
+
+        // Helper: format bytes to KB/MB
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            if (bytes < 1024) return bytes + ' B';
+            else if (bytes < 1048576) return (bytes / 1024).toFixed(2) + ' KB';
+            else return (bytes / 1048576).toFixed(2) + ' MB';
+        }
+
+        // Update quality label
+        function updateQualityLabel() {
+            const val = qualitySlider.value;
+            qualityValueSpan.innerText = `Quality: ${val}%`;
+        }
+        qualitySlider.addEventListener('input', updateQualityLabel);
+        updateQualityLabel();
+
+        // Load image preview & store original
+        function loadImageFromFile(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                statusMsg.innerHTML = '⚠️ Please select a valid image file (JPEG, PNG, WebP, BMP).';
+                return false;
+            }
+            if (file.size > 20 * 1024 * 1024) {
+                statusMsg.innerHTML = '❌ File exceeds 20MB limit. Please choose a smaller image.';
+                return false;
+            }
+            originalImageFile = file;
+            if (originalImageURL) URL.revokeObjectURL(originalImageURL);
+            originalImageURL = URL.createObjectURL(file);
+            originalPreview.src = originalImageURL;
+            originalSizeSpan.innerText = `Size: ${formatFileSize(file.size)}`;
+            // reset compressed preview area
+            if (compressedObjectURL) URL.revokeObjectURL(compressedObjectURL);
+            compressedPreview.src = '';
+            compressedSizeSpan.innerText = 'Size: --';
+            savingBadge.innerText = '';
+            compressedBlob = null;
+            previewSection.style.display = 'block';
+            statusMsg.innerHTML = '✅ Image loaded. Adjust compression level and click "Apply Compression".';
+            return true;
+        }
+
+        // Core compression function
+        async function compressImage() {
+            if (!originalImageFile) {
+                statusMsg.innerHTML = '❌ No image selected. Please upload an image first.';
+                return;
+            }
+            const quality = parseInt(qualitySlider.value, 10);
+            const mimeType = originalImageFile.type;
+            // For PNG we still apply quality (canvas compression works for PNG but will convert to PNG? Actually canvas toBlob with 'image/jpeg' will force jpeg, but we prefer original mime if possible)
+            // For better UX: use output format same as original (except for png with quality <1 it can be tricky, but canvas compression works)
+            // we can output to image/jpeg for high compression, but better keep type? We'll keep original type if it is JPEG/PNG/WEBP but canvas toBlob respects mime
+            let outputMime = mimeType;
+            // if it's bmp, convert to png for compression (since BMP canvas can export PNG)
+            if (mimeType === 'image/bmp') outputMime = 'image/png';
+            // Use quality factor (0-1)
+            const qualityFactor = quality / 100;
+            
+            statusMsg.innerHTML = `🔄 Compressing image at quality ${quality}% ...`;
+            
+            try {
+                // Create image element to draw on canvas
+                const img = new Image();
+                const imgLoadPromise = new Promise((resolve, reject) => {
+                    img.onload = resolve;
+                    img.onerror = () => reject(new Error('Failed to load image for compression'));
+                });
+                img.src = originalImageURL;
+                await imgLoadPromise;
+                
+                // Create canvas with original dimensions
+                const canvas = document.createElement('canvas');
+                canvas.width = img.width;
+                canvas.height = img.height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, img.width, img.height);
+                
+                // Convert blob with compression
+                const compressedBlobResult = await new Promise((resolve) => {
+                    canvas.toBlob((blob) => resolve(blob), outputMime, qualityFactor);
+                });
+                
+                if (!compressedBlobResult) {
+                    throw new Error('Compression failed, could not generate blob');
+                }
+                
+                compressedBlob = compressedBlobResult;
+                if (compressedObjectURL) URL.revokeObjectURL(compressedObjectURL);
+                compressedObjectURL = URL.createObjectURL(compressedBlob);
+                compressedPreview.src = compressedObjectURL;
+                const origSize = originalImageFile.size;
+                const compSize = compressedBlob.size;
+                const saved = origSize - compSize;
+                const savedPercent = ((saved / origSize) * 100).toFixed(1);
+                compressedSizeSpan.innerText = `Size: ${formatFileSize(compSize)}`;
+                savingBadge.innerHTML = `💾 Saved ${formatFileSize(saved)} (${savedPercent}% smaller)`;
+                statusMsg.innerHTML = `✔️ Compression done! ${formatFileSize(origSize)} → ${formatFileSize(compSize)} (${savedPercent}% reduction).`;
+                if (compSize >= origSize && quality < 95) {
+                    statusMsg.innerHTML += ` ⚠️ Note: quality increase may enlarge file; try lower quality.`;
+                }
+            } catch (err) {
+                console.error(err);
+                statusMsg.innerHTML = `❌ Compression error: ${err.message}. Try a different image or quality.`;
+            }
+        }
+        
+        // Reset everything
+        function resetAll() {
+            imageInput.value = '';
+            if (originalImageURL) URL.revokeObjectURL(originalImageURL);
+            if (compressedObjectURL) URL.revokeObjectURL(compressedObjectURL);
+            originalImageFile = null;
+            compressedBlob = null;
+            originalImageURL = null;
+            compressedObjectURL = null;
+            originalPreview.src = '';
+            compressedPreview.src = '';
+            previewSection.style.display = 'none';
+            qualitySlider.value = '75';
+            updateQualityLabel();
+            statusMsg.innerHTML = '✨ Reset complete. Upload an image to compress.';
+            originalSizeSpan.innerText = 'Size: --';
+            compressedSizeSpan.innerText = 'Size: --';
+            savingBadge.innerText = '';
+        }
+        
+        // Download compressed image
+        function downloadCompressed() {
+            if (!compressedBlob) {
+                statusMsg.innerHTML = '⚠️ No compressed image available. Please apply compression first.';
+                return;
+            }
+            const extension = compressedBlob.type.split('/')[1] || 'jpg';
+            const downloadUrl = URL.createObjectURL(compressedBlob);
+            const a = document.createElement('a');
+            a.href = downloadUrl;
+            a.download = `compressed_image.${extension === 'jpeg' ? 'jpg' : extension}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(downloadUrl);
+            statusMsg.innerHTML = '📥 Download started! Thank you for using our tool.';
+        }
+        
+        // Upload via click & drag-drop
+        uploadArea.addEventListener('click', () => imageInput.click());
+        imageInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                loadImageFromFile(e.target.files[0]);
+            } else {
+                resetAll();
+            }
+        });
+        
+        // Drag and drop
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = '#e2f0f7';
+            uploadArea.style.borderColor = '#1f6682';
+        });
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.backgroundColor = '';
+            uploadArea.style.borderColor = '#b9d3e7';
+        });
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = '';
+            uploadArea.style.borderColor = '#b9d3e7';
+            const files = e.dataTransfer.files;
+            if (files && files.length > 0) {
+                loadImageFromFile(files[0]);
+            } else {
+                statusMsg.innerHTML = 'No file detected.';
+            }
+        });
+        
+        compressBtn.addEventListener('click', compressImage);
+        resetBtn.addEventListener('click', resetAll);
+        downloadBtn.addEventListener('click', downloadCompressed);
+        
+        // For AdSense dynamic insertion — provide easy way to set publisher IDs via data attribute or developer console.
+        // This tool lets user replace Ad unit IDs by simply editing the <ins> tags inside the ad containers.
+        // Additionally, we expose a global helper function to set Ad Unit ID easily.
+        window.setAdSenseUnit = function(containerId, clientId, adSlotId) {
+            const container = document.getElementById(containerId);
+            if (!container) return false;
+            const insElem = container.querySelector('ins.adsbygoogle');
+            if (insElem) {
+                insElem.setAttribute('data-ad-client', clientId);
+                insElem.setAttribute('data-ad-slot', adSlotId);
+                // re-push AdSense if needed
+                if (typeof adsbygoogle !== 'undefined') {
+                    try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) { console.warn(e); }
+                }
+                return true;
+            }
+            return false;
+        };
+        // Optional: example: setAdSenseUnit('adUnitTop', 'ca-pub-XXXX', '123456');
+        console.log('Image compressor ready — Ad units can be configured by updating data-ad-client and data-ad-slot in the sidebar.');
+        // also ensure that initial ads load (if AdSense script is present). Provide notice for script loading.
+        // We also include dynamically load adsbygoogle code if the script already loaded? not needed, but ensure adsense script can be added manually by user.
+        // For SEO optimization: schema & meta
+        const schemaScript = document.createElement('script');
+        schemaScript.type = 'application/ld+json';
+        schemaScript.textContent = JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": "Smart Image Compressor",
+            "description": "Free online image compression with dynamic quality adjustment. Reduce JPEG, PNG, WebP file size directly in browser.",
+            "url": window.location.href,
+            "applicationCategory": "Multimedia",
+            "operatingSystem": "All",
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+            }
+        });
+        document.head.appendChild(schemaScript);
+    })();
+</script>
+<!-- After page load, support AdSense dynamic ID insertion; also default adsbygoogle call if present -->
+<script>
+    // Ensure adsbygoogle push after any potential changes
+    window.addEventListener('load', function() {
+        if (typeof window.adsbygoogle !== 'undefined') {
+            try {
+                (adsbygoogle = window.adsbygoogle || []).push({});
+                // For any dynamically added ads
+                document.querySelectorAll('.adsbygoogle').forEach(() => {
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                });
+            } catch(e) { console.warn(e); }
+        }
+        // add note for ad replacement
+        const adNote = document.createElement('div');
+        // subtle note for user to customize ad code
+    });
+</script>
+</body>
+</html>
